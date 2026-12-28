@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic 9 · JSON Output Validation</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--muted:#9aa8c4;--text:#edf2ff;--line:#273451;--accent:#7c9cff;--green:#39d6a3;--amber:#ffca72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1d2c50 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:42px 22px 70px}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.13em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0}h2{font-size:20px;margin:0 0 15px}.sub{color:var(--muted);max-width:700px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}.card,.panel{background:linear-gradient(145deg,#17223b,#11192c);border:1px solid var(--line);border-radius:16px;padding:19px}.metric{font-size:30px;font-weight:750}.label{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}.tasks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.task{padding:14px;border:1px solid var(--line);border-radius:12px;background:#10192b}.task b{display:block;margin-bottom:4px}.task span{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#123c36;color:var(--green);margin-bottom:9px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d19;border:1px solid var(--line);border-radius:10px;padding:14px;color:#c6d4f2;font-size:12px;max-height:260px;overflow:auto}
+button{border:0;border-radius:9px;background:var(--accent);color:#081126;font-weight:750;padding:10px 14px;cursor:pointer}input{width:100%;background:#080d19;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);margin:8px 0}
+a{color:#a9bcff}.foot{color:var(--muted);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.tasks{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="eyebrow">Hands-on AI Engineering · Topic 09</div>
+<h1>Create &amp; Validate<br>JSON Outputs</h1>
+<p class="sub">A project dashboard for structured model responses, schema validation, repair, type coercion, fuzz testing and safe agent execution.</p>
+<div class="grid">
+<div class="card"><div class="metric">5</div><div class="label">Core implementation tasks</div></div>
+<div class="card"><div class="metric">5</div><div class="label">Core tests recorded as passing</div></div>
+<div class="card"><div class="metric">4</div><div class="label">Agent step limit in demo</div></div>
+<div class="card"><div class="metric">0</div><div class="label">Unvalidated outputs returned</div></div>
+</div>
+<div class="layout">
+<section class="panel"><h2>Implementation map</h2><div class="tasks">
+<div class="task"><div class="badge">Task 1</div><b>Schema validation</b><span>Define the required JSON shape and validate fields.</span></div>
+<div class="task"><div class="badge">Task 2</div><b>Structured output</b><span>Request model responses in a predictable structure.</span></div>
+<div class="task"><div class="badge">Task 3</div><b>Repair invalid JSON</b><span>Attempt safe repair and validate again before use.</span></div>
+<div class="task"><div class="badge">Task 4</div><b>Type coercion</b><span>Handle supported input type conversions.</span></div>
+<div class="task"><div class="badge">Task 5</div><b>Fuzz testing</b><span>Exercise validators with varied and malformed inputs.</span></div>
+<div class="task"><div class="badge">Stretch</div><b>Guarded agent loop</b><span>Apply step, timeout, retry and token-budget limits.</span></div>
+</div></section>
+<section class="panel"><h2>Recorded test evidence</h2><p class="label">From outputs/core_tests.txt in the project repository</p>
+<pre>test_budget_rejected ... ok
+test_repair_succeeds ... ok
+test_retry_then_success ... ok
+test_step_limit_quarantines ... ok
+test_timeout_fires ... ok
+
+Ran 5 tests
+OK</pre>
+<p class="label">Guardrail demo evidence</p>
+<ul class="label"><li>Token budget rejection</li><li>Timeout and bounded retry behaviour</li><li>Step limit reached and invalid output quarantined</li></ul>
+</section>
+</div>
+<div class="layout">
+<section class="panel"><h2>Try a JSON syntax check</h2><p class="label">Paste JSON below. This checks syntax in your browser; it does not call an AI model or replace the Python schema validator.</p>
+<input id="json" value='{"status":"success","count":3}' aria-label="JSON input">
+<button onclick="checkJson()">Validate JSON syntax</button><p id="result" class="label" aria-live="polite">Waiting for input…</p></section>
+<section class="panel"><h2>Project resources</h2><p><a href="https://github.com/shantanupatel12/topic09_json_outputs--1-/tree/main/topic09_json_outputs" target="_blank" rel="noreferrer">Open source code on GitHub ↗</a></p><p class="label">Explore the src, tests, traces and outputs folders. Use the README for setup and command-line instructions.</p></section>
+</div>
+<div class="foot">Topic 9 · JSON Output Validation Dashboard · Evidence displayed here is based on committed project output files. The interactive checker validates JSON syntax only.</div>
+</main>
+<script>
+function checkJson(){const el=document.getElementById('result');try{JSON.parse(document.getElementById('json').value);el.textContent='✓ Valid JSON syntax. Note: schema validation is performed by the Python project.';el.style.color='#39d6a3'}catch(e){el.textContent='✕ Invalid JSON: '+e.message;el.style.color='#ff8c8c'}}
+</script></body></html>
