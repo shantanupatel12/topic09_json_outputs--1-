@@ -1,0 +1,10 @@
+test_budget_rejected (tests.test_core.CoreTests.test_budget_rejected) ... ok
+test_repair_succeeds (tests.test_core.CoreTests.test_repair_succeeds) ... ok
+test_retry_then_success (tests.test_core.CoreTests.test_retry_then_success) ... ok
+test_step_limit_quarantines (tests.test_core.CoreTests.test_step_limit_quarantines) ... ok
+test_timeout_fires (tests.test_core.CoreTests.test_timeout_fires) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.086s
+
+OK

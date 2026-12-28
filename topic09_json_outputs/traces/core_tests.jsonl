@@ -1,0 +1,18 @@
+{"ts": 1798457529.71, "run": "6a8a55a4", "event": "budget_rejected", "estimated": 4, "limit": 1}
+{"ts": 1798457529.711, "run": "699adeef", "event": "model_call", "step": 1, "raw": "{\"title\": \"Login fails\", "}
+{"ts": 1798457529.711, "run": "699adeef", "event": "quarantined", "step": 1, "error": "JSONDecodeError", "raw": "{\"title\": \"Login fails\", "}
+{"ts": 1798457529.711, "run": "699adeef", "event": "model_call", "step": 2, "raw": "{\"title\": \"Login fails\", \"severity\": 3, \"tags\": [\"auth\"]}"}
+{"ts": 1798457529.712, "run": "699adeef", "event": "validated", "step": 2}
+{"ts": 1798457529.712, "run": "d0538e34", "event": "transient_error", "attempt": 1, "error": "503"}
+{"ts": 1798457529.712, "run": "d0538e34", "event": "backoff", "seconds": 0.01}
+{"ts": 1798457529.722, "run": "d0538e34", "event": "transient_error", "attempt": 2, "error": "503"}
+{"ts": 1798457529.722, "run": "d0538e34", "event": "backoff", "seconds": 0.02}
+{"ts": 1798457529.743, "run": "83f8a950", "event": "model_call", "step": 1, "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "quarantined", "step": 1, "error": "JSONDecodeError", "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "model_call", "step": 2, "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "quarantined", "step": 2, "error": "JSONDecodeError", "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "model_call", "step": 3, "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "quarantined", "step": 3, "error": "JSONDecodeError", "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "model_call", "step": 4, "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "quarantined", "step": 4, "error": "JSONDecodeError", "raw": "I cannot produce JSON."}
+{"ts": 1798457529.744, "run": "83f8a950", "event": "step_limit_reached", "limit": 4}

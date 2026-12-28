@@ -1,0 +1,18 @@
+budget: estimated 201 tokens > budget 50
+timeout+retry: timeout after 0.05s
+step limit+quarantine: step limit 4 reached
+{'event': 'budget_rejected', 'estimated': 201, 'limit': 50}
+{'event': 'transient_error', 'attempt': 1, 'error': 'timeout after 0.05s'}
+{'event': 'backoff', 'seconds': 0.05}
+{'event': 'transient_error', 'attempt': 2, 'error': 'timeout after 0.05s'}
+{'event': 'backoff', 'seconds': 0.1}
+{'event': 'transient_error', 'attempt': 3, 'error': 'timeout after 0.05s'}
+{'event': 'model_call', 'step': 1, 'raw': 'I cannot produce JSON.'}
+{'event': 'quarantined', 'step': 1, 'error': 'not valid', 'raw': 'I cannot produce JSON.'}
+{'event': 'model_call', 'step': 2, 'raw': 'I cannot produce JSON.'}
+{'event': 'quarantined', 'step': 2, 'error': 'not valid', 'raw': 'I cannot produce JSON.'}
+{'event': 'model_call', 'step': 3, 'raw': 'I cannot produce JSON.'}
+{'event': 'quarantined', 'step': 3, 'error': 'not valid', 'raw': 'I cannot produce JSON.'}
+{'event': 'model_call', 'step': 4, 'raw': 'I cannot produce JSON.'}
+{'event': 'quarantined', 'step': 4, 'error': 'not valid', 'raw': 'I cannot produce JSON.'}
+{'event': 'step_limit_reached', 'limit': 4}

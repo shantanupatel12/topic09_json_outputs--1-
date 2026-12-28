@@ -1,0 +1,15 @@
+{"ts": 1798457530.091, "run": "f81788c2", "event": "budget_rejected", "estimated": 201, "limit": 50}
+{"ts": 1798457530.142, "run": "f81788c2", "event": "transient_error", "attempt": 1, "error": "timeout after 0.05s"}
+{"ts": 1798457530.142, "run": "f81788c2", "event": "backoff", "seconds": 0.05}
+{"ts": 1798457530.243, "run": "f81788c2", "event": "transient_error", "attempt": 2, "error": "timeout after 0.05s"}
+{"ts": 1798457530.243, "run": "f81788c2", "event": "backoff", "seconds": 0.1}
+{"ts": 1798457530.394, "run": "f81788c2", "event": "transient_error", "attempt": 3, "error": "timeout after 0.05s"}
+{"ts": 1798457530.394, "run": "f81788c2", "event": "model_call", "step": 1, "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "quarantined", "step": 1, "error": "not valid", "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "model_call", "step": 2, "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "quarantined", "step": 2, "error": "not valid", "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "model_call", "step": 3, "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "quarantined", "step": 3, "error": "not valid", "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "model_call", "step": 4, "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "quarantined", "step": 4, "error": "not valid", "raw": "I cannot produce JSON."}
+{"ts": 1798457530.395, "run": "f81788c2", "event": "step_limit_reached", "limit": 4}
